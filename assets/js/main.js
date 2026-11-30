@@ -41,11 +41,11 @@ const ADS_VALUES = { estimate: 120, booking: 220, phone: 120 };
 
 /* Call tracking via Google forwarding number. For a visitor who arrives from a
    Google ad, gtag replaces the number shown on the page with a tracking number,
-   so real connected calls to it register as the "Call (612-404-4152)" conversion
+   so real connected calls to it register as the "Call (763-898-8433)" conversion
    in Google Ads. DISPLAYED_PHONE must match the number exactly as it appears in
    the page text, or gtag can't find it to swap it. */
 const CALL_CONVERSION_ID = 'AW-18391785515/edUgCOabxqkdEKvA8cFE';
-const DISPLAYED_PHONE = '612-404-4152';
+const DISPLAYED_PHONE = '763-898-8433';
 
 (function loadGoogleTag() {
   if (!GOOGLE_ADS_ID || window.gtag) return;
@@ -211,14 +211,14 @@ const FORM_READY = Boolean(
         files = files.filter(f => !bad.includes(f));
       }
       if (files.length > MAX_FILES) {
-        problem = 'Up to ' + MAX_FILES + ' photos. The extras were left off — text the rest to 612-404-4152.';
+        problem = 'Up to ' + MAX_FILES + ' photos. The extras were left off — text the rest to 763-898-8433.';
         files = files.slice(0, MAX_FILES);
       }
       let total = files.reduce((n, f) => n + f.size, 0);
       while (files.length && total > MAX_TOTAL) {
         files.pop();
         total = files.reduce((n, f) => n + f.size, 0);
-        problem = 'That is over 15 MB, so the last photo was left off. Text the rest to 612-404-4152.';
+        problem = 'That is over 15 MB, so the last photo was left off. Text the rest to 763-898-8433.';
       }
 
       const dt = new DataTransfer();
@@ -330,11 +330,11 @@ const FORM_READY = Boolean(
           form.reset();
           if (fileInput) { fileInput.value = ''; renderFiles(); }
           say(isBooking
-            ? 'Booking request received — thank you. We will confirm your time by text or call, usually within the hour. Need it sooner? Call 612-404-4152 any time, day or night.'
+            ? 'Booking request received — thank you. We will confirm your time by text or call, usually within the hour. Need it sooner? Call 763-898-8433 any time, day or night.'
             : 'Got it — thank you' + (photos.length ? ', photos and all' : '') +
-              '. We will call you back shortly. Need it gone right now? Call 612-404-4152 any time, day or night.', 'ok');
+              '. We will call you back shortly. Need it gone right now? Call 763-898-8433 any time, day or night.', 'ok');
         } catch (err) {
-          say('That did not go through (' + err.message + '). Please call or text 612-404-4152 and we will take care of it.', 'err');
+          say('That did not go through (' + err.message + '). Please call or text 763-898-8433 and we will take care of it.', 'err');
         } finally {
           if (btn) { btn.disabled = false; btn.textContent = original; }
         }
@@ -353,9 +353,9 @@ const FORM_READY = Boolean(
         ? 'Opening your email app with the details filled in. Your ' +
           (photos.length === 1 ? 'photo' : photos.length + ' photos') +
           ' could not be attached automatically — add them to that email before you send it, ' +
-          'or just text them to 612-404-4152, which is faster.'
+          'or just text them to 763-898-8433, which is faster.'
         : 'Opening your email app with the details filled in — just press send. If nothing opened, email ' +
-          BUSINESS_EMAIL + ' or call 612-404-4152 and we will take care of it.', 'ok');
+          BUSINESS_EMAIL + ' or call 763-898-8433 and we will take care of it.', 'ok');
     });
   });
 })();
@@ -382,8 +382,8 @@ const FORM_READY = Boolean(
       if (!current) { caption.innerHTML = DEFAULT; return; }
       const name = buttons.find(b => b.dataset.city === current).textContent.trim();
       caption.innerHTML = 'Yes &mdash; we cover <b>' + name + '</b>. Same-day and 24/7 pickups, ' +
-        'free estimate before we start. Call <a href="tel:+16124044152" ' +
-        'style="color:var(--blue-600);font-weight:600;">612-404-4152</a>.';
+        'free estimate before we start. Call <a href="tel:+17638988433" ' +
+        'style="color:var(--blue-600);font-weight:600;">763-898-8433</a>.';
     };
 
     buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.city)));
