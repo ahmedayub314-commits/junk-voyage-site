@@ -1,0 +1,4 @@
+
+# private business data, never publish
+*.xlsx
+*.csv
